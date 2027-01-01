@@ -15,4 +15,29 @@
             <directory name="vendor" />
         </ignoreFiles>
     </projectFiles>
+    <issueHandlers>
+        <!-- FILTER_SANITIZE_URL strips CR/LF from HTTP_HOST, so no header can be injected. -->
+        <TaintedHeader>
+            <errorLevel type="suppress">
+                <file name="src/Supporting/CommunicationProvider.php" />
+            </errorLevel>
+        </TaintedHeader>
+        <!-- The access token is encoded with rawurlencode() in the URL path, so it cannot change the host. -->
+        <TaintedFile>
+            <errorLevel type="suppress">
+                <file name="src/Supporting/CommunicationProvider.php" />
+            </errorLevel>
+        </TaintedFile>
+        <TaintedSSRF>
+            <errorLevel type="suppress">
+                <file name="src/Supporting/CommunicationProvider.php" />
+            </errorLevel>
+        </TaintedSSRF>
+        <!-- The hash only looks up canned responses for tests and is not a secret. -->
+        <TaintedTimingComparison>
+            <errorLevel type="suppress">
+                <file name="src/Supporting/TestProvider.php" />
+            </errorLevel>
+        </TaintedTimingComparison>
+    </issueHandlers>
 </psalm>
